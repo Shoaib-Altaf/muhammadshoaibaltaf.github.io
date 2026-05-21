@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Shoaib Altaf — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#18181f;
+  --card:#1c1c25;
+  --border:#2a2a38;
+  --accent:#7c6ff7;
+  --accent2:#5b5bd6;
+  --glow:rgba(124,111,247,0.15);
+  --text:#f0eff8;
+  --muted:#8b8a9e;
+  --subtle:#5a5970;
+  --green:#4ade80;
+  --amber:#fbbf24;
+  --pink:#f472b6;
+  --teal:#2dd4bf;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-weight:700;font-size:1rem;color:var(--accent);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:.85rem;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:80px 2rem 4rem}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(124,111,247,.12) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(124,111,247,.1);border:1px solid rgba(124,111,247,.25);border-radius:999px;padding:.35rem 1rem;font-size:.78rem;color:var(--accent);margin-bottom:1.5rem;letter-spacing:.04em}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1rem}
+h1 .grad{background:linear-gradient(135deg,var(--accent),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin:0 auto 2.5rem}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:8px;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-outline:hover{background:var(--bg3);transform:translateY(-1px)}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3.5rem;padding-top:3rem;border-top:1px solid var(--border)}
+.stat-val{font-size:1.8rem;font-weight:700;color:var(--accent)}
+.stat-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* ── SECTIONS ── */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.sec-label{font-size:.75rem;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem}
+.sec-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:.5rem}
+.sec-desc{color:var(--muted);max-width:540px;margin-bottom:3rem}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text p{color:var(--muted);margin-bottom:1rem;line-height:1.8}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tag{background:rgba(124,111,247,.08);border:1px solid rgba(124,111,247,.2);border-radius:6px;padding:.3rem .75rem;font-size:.8rem;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.info-row{display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:32px;height:32px;background:rgba(124,111,247,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.info-label{font-size:.75rem;color:var(--muted)}
+.info-val{font-size:.9rem;font-weight:500}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .2s,transform .2s}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.skill-icon{font-size:1.5rem;margin-bottom:.75rem}
+.skill-title{font-size:.95rem;font-weight:600;margin-bottom:.5rem}
+.skill-items{font-size:.8rem;color:var(--muted);line-height:1.7}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:all .25s;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--teal));opacity:0;transition:opacity .25s}
+.proj-card:hover{border-color:rgba(124,111,247,.4);transform:translateY(-3px)}
+.proj-card:hover::before{opacity:1}
+.proj-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.badge{padding:.2rem .6rem;border-radius:4px;font-size:.72rem;font-weight:500;font-family:'JetBrains Mono',monospace}
+.badge-blue{background:rgba(45,212,191,.1);color:var(--teal);border:1px solid rgba(45,212,191,.2)}
+.badge-purple{background:rgba(124,111,247,.1);color:var(--accent);border:1px solid rgba(124,111,247,.2)}
+.badge-pink{background:rgba(244,114,182,.1);color:var(--pink);border:1px solid rgba(244,114,182,.2)}
+.badge-amber{background:rgba(251,191,36,.1);color:var(--amber);border:1px solid rgba(251,191,36,.2)}
+.proj-title{font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+.proj-desc{font-size:.85rem;color:var(--muted);line-height:1.7}
+.proj-highlights{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}
+.proj-highlights li{font-size:.8rem;color:var(--subtle);margin-left:1rem;margin-bottom:.25rem;list-style:disc}
+
+/* ── CERTIFICATIONS ── */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;display:flex;align-items:flex-start;gap:.9rem;transition:border-color .2s}
+.cert-card:hover{border-color:rgba(124,111,247,.35)}
+.cert-logo{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;letter-spacing:.02em}
+.cert-logo.dl{background:#e53e3e;color:#fff}
+.cert-logo.goog{background:#4285f4;color:#fff}
+.cert-logo.ibm{background:#1261fe;color:#fff}
+.cert-logo.sc{background:#ff6b35;color:#fff}
+.cert-title{font-size:.87rem;font-weight:500;line-height:1.4}
+.cert-issuer{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg2)}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;display:flex;gap:2rem;align-items:flex-start}
+.edu-icon{width:52px;height:52px;background:rgba(124,111,247,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.edu-degree{font-size:1.1rem;font-weight:600;margin-bottom:.3rem}
+.edu-uni{font-size:.95rem;color:var(--accent)}
+.edu-meta{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.edu-cgpa{display:inline-flex;align-items:center;gap:.4rem;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);border-radius:6px;padding:.25rem .75rem;font-size:.82rem;color:var(--green);margin-top:.75rem}
+.courses-wrap{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.course{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:.2rem .6rem;font-size:.75rem;color:var(--muted)}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
+.contact-item:last-child{border-bottom:none}
+.contact-icon{width:38px;height:38px;background:rgba(124,111,247,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-link{font-size:.9rem;font-weight:500;color:var(--accent)}
+.contact-meta{font-size:.78rem;color:var(--muted)}
+.availability{background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:12px;padding:1.5rem}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;margin-right:.5rem}
+.avail-title{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.avail-text{font-size:.85rem;color:var(--muted);line-height:1.7}
+.avail-roles{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.role-chip{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);border-radius:20px;padding:.3rem .85rem;font-size:.78rem;color:var(--green)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--border);text-align:center;padding:2rem;font-size:.82rem;color:var(--subtle)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .about-grid,.contact-wrap,.edu-card{grid-template-columns:1fr;flex-direction:column}
+  .hero-stats{gap:1.5rem}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">MSA<span style="color:var(--muted);font-weight:400"> · AI Engineer</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="hero-badge"><span></span> Open to Internships &amp; AI Roles</div>
+    <h1>Muhammad Shoaib Altaf<br/><span class="grad">AI Engineer</span></h1>
+    <p class="hero-sub">Deep Learning · Computer Vision · NLP · Neural Networks<br/>Building intelligent systems from research to reality.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">8+</div><div class="stat-label">AI Projects</div></div>
+      <div><div class="stat-val">11+</div><div class="stat-label">Certifications</div></div>
+      <div><div class="stat-val">FAST</div><div class="stat-label">NUCES CS</div></div>
+      <div><div class="stat-val">Kaggle</div><div class="stat-label">Contributor</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-label">About Me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="sec-title" style="margin-bottom:1rem">Passionate about building<br/>AI that matters</h2>
+        <p>I'm a Computer Science student at FAST-NUCES Chiniot-Faisalabad, specialising in Artificial Intelligence and Deep Learning. I design and implement end-to-end neural network pipelines — from CNNs and U-Nets to RNNs and Transformers.</p>
+        <p>Certified by DeepLearning.AI, Google, and IBM, I combine strong theoretical foundations with hands-on Kaggle experience to build real, deployable AI solutions.</p>
+        <p>I am actively seeking internships and entry-level roles at world-class organisations like Google, Microsoft, and IBM to apply my skills at scale.</p>
+        <div class="tag-cloud">
+          <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span>
+          <span class="tag">Computer Vision</span><span class="tag">NLP</span><span class="tag">U-Net</span>
+          <span class="tag">YOLOv8</span><span class="tag">Scikit-Learn</span><span class="tag">Kaggle</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-row">
+          <div class="info-icon">🎓</div>
+          <div><div class="info-label">Degree</div><div class="info-val">BS Computer Science</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🏫</div>
+          <div><div class="info-label">University</div><div class="info-val">FAST-NUCES, Chiniot-Faisalabad</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div><div class="info-label">Location</div><div class="info-val">Lahore, Pakistan</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📧</div>
+          <div><div class="info-label">Email</div><div class="info-val" style="font-size:.82rem">muhammadshoaibaltaf36@gmail.com</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📱</div>
+          <div><div class="info-label">Phone</div><div class="info-val">+92 329 990 2085</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📅</div>
+          <div><div class="info-label">Batch</div><div class="info-val">2024 – 2028</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-label">Technical Skills</div>
+    <h2 class="sec-title">What I work with</h2>
+    <p class="sec-desc">A well-rounded technical stack spanning deep learning research, computer vision, NLP, and data engineering.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🧠</div>
+        <div class="skill-title">Deep Learning</div>
+        <div class="skill-items">TensorFlow · Keras · PyTorch<br/>CNNs · U-Net · RNNs · LSTM<br/>Transformers · Transfer Learning</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">👁️</div>
+        <div class="skill-title">Computer Vision</div>
+        <div class="skill-items">YOLOv8 · OpenCV<br/>Semantic Segmentation<br/>Object Detection · Neural Style Transfer</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💬</div>
+        <div class="skill-title">NLP &amp; Sequence Models</div>
+        <div class="skill-items">Text Generation · Language Modelling<br/>Next-Word Prediction<br/>Sequence-to-Sequence Architectures</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-title">Data Science</div>
+        <div class="skill-items">Pandas · NumPy · Matplotlib<br/>Seaborn · Plotly · Scikit-Learn<br/>EDA · Feature Engineering</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-title">Languages &amp; Tools</div>
+        <div class="skill-items">Python · C++ · C · SQL<br/>Git · Jupyter · Google Colab<br/>Kaggle · VS Code · MATLAB</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-title">ML Concepts</div>
+        <div class="skill-items">Hyperparameter Tuning<br/>Regularisation · Cross-Validation<br/>Model Evaluation &amp; Optimisation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-label">Projects</div>
+    <h2 class="sec-title">What I've built</h2>
+    <p class="sec-desc">End-to-end deep learning and data science projects spanning computer vision, NLP, and predictive modelling.</p>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-blue">U-Net</span><span class="badge badge-purple">TensorFlow</span><span class="badge badge-blue">OpenCV</span></div>
+        <div class="proj-title">Semantic Segmentation with U-Net</div>
+        <div class="proj-desc">Pixel-level image segmentation using a full encoder-decoder U-Net architecture with skip connections for precise boundary detection.</div>
+        <ul class="proj-highlights">
+          <li>Custom U-Net with encoder-decoder and skip connections</li>
+          <li>Data augmentation: flipping, rotation, elastic deformation</li>
+          <li>Applied to biomedical image datasets</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-pink">VGG-19</span><span class="badge badge-purple">CNNs</span><span class="badge badge-purple">TensorFlow</span></div>
+        <div class="proj-title">Neural Style Transfer</div>
+        <div class="proj-desc">Artistic style blending system using VGG-19 feature maps and Gram matrix optimisation to transfer styles between images.</div>
+        <ul class="proj-highlights">
+          <li>Pre-trained VGG-19 feature extraction</li>
+          <li>Gram matrix content/style loss balancing</li>
+          <li>High-quality stylised image outputs</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-purple">Transfer Learning</span><span class="badge badge-purple">CNNs</span><span class="badge badge-blue">Keras</span></div>
+        <div class="proj-title">Facial Emotion Recognition</div>
+        <div class="proj-desc">Multi-class emotion classifier using transfer learning on pre-trained CNN backbones, classifying 7 emotion categories from facial images.</div>
+        <ul class="proj-highlights">
+          <li>Transfer learning on pre-trained CNN backbones</li>
+          <li>Batch normalisation + dropout regularisation</li>
+          <li>7-class emotion output</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-amber">YOLOv8</span><span class="badge badge-blue">OpenCV</span><span class="badge badge-purple">CNNs</span></div>
+        <div class="proj-title">Real-Time Object Detection</div>
+        <div class="proj-desc">Real-time object detection pipeline leveraging YOLOv8 with OpenCV for live video stream processing and bounding box visualisation.</div>
+        <ul class="proj-highlights">
+          <li>YOLOv8 deployment pipeline</li>
+          <li>Live video stream inference with OpenCV</li>
+          <li>Multi-category high-precision detection</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-pink">LSTM</span><span class="badge badge-purple">RNNs</span><span class="badge badge-purple">TensorFlow</span></div>
+        <div class="proj-title">Text Generation &amp; Next-Word Prediction</div>
+        <div class="proj-desc">LSTM-based sequence models for character- and word-level text generation with greedy vs. temperature-sampled decoding.</div>
+        <ul class="proj-highlights">
+          <li>Character &amp; word-level LSTM architectures</li>
+          <li>Greedy vs. temperature decoding strategies</li>
+          <li>Vanishing-gradient-resistant recurrent design</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-blue">Scikit-Learn</span><span class="badge badge-blue">Pandas</span><span class="badge badge-amber">Regression</span></div>
+        <div class="proj-title">House Price Prediction</div>
+        <div class="proj-desc">End-to-end regression pipeline with feature engineering, model selection, and cross-validation to accurately predict property prices.</div>
+        <ul class="proj-highlights">
+          <li>Feature engineering &amp; selection pipeline</li>
+          <li>Multiple regression models benchmarked</li>
+          <li>K-fold cross-validation</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-blue">Pandas</span><span class="badge badge-blue">Matplotlib</span><span class="badge badge-blue">Seaborn</span></div>
+        <div class="proj-title">Netflix Data Analysis</div>
+        <div class="proj-desc">Exploratory data analysis on Netflix's global content catalog to surface trends in content types, ratings, genres, and release patterns.</div>
+        <ul class="proj-highlights">
+          <li>Deep EDA with Pandas &amp; Matplotlib</li>
+          <li>Interactive visualisations with Plotly</li>
+          <li>Storytelling-driven insight presentation</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-badges"><span class="badge badge-purple">CNNs</span><span class="badge badge-blue">NumPy</span><span class="badge badge-blue">Matplotlib</span></div>
+        <div class="proj-title">Animal Classification System</div>
+        <div class="proj-desc">Convolutional neural network classifier built from scratch to identify animal species from image inputs with strong generalisation.</div>
+        <ul class="proj-highlights">
+          <li>Custom CNN architecture design</li>
+          <li>Augmentation for robustness</li>
+          <li>Multi-class species classification</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="sec-label">Certifications</div>
+    <h2 class="sec-title">Certified by the best</h2>
+    <p class="sec-desc">Industry-recognised credentials from DeepLearning.AI, Google, IBM, and Scrimba.</p>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">Machine Learning Specialization</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">Deep Learning Specialization</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">Hyperparameter Tuning, Regularization &amp; Optimization</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">Computer Vision</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">Natural Language Processing</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">Intro to Generative AI for Software Development</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo dl">DL</div><div><div class="cert-title">AI For Everyone</div><div class="cert-issuer">DeepLearning.AI</div></div></div>
+      <div class="cert-card"><div class="cert-logo goog">G</div><div><div class="cert-title">Google AI Essentials</div><div class="cert-issuer">Google</div></div></div>
+      <div class="cert-card"><div class="cert-logo goog">G</div><div><div class="cert-title">Google Prompting Essentials</div><div class="cert-issuer">Google</div></div></div>
+      <div class="cert-card"><div class="cert-logo goog">G</div><div><div class="cert-title">Maximize Productivity with AI Tools</div><div class="cert-issuer">Google</div></div></div>
+      <div class="cert-card"><div class="cert-logo ibm">IBM</div><div><div class="cert-title">Deep Learning with PyTorch, Keras &amp; TensorFlow</div><div class="cert-issuer">IBM</div></div></div>
+      <div class="cert-card"><div class="cert-logo sc">SC</div><div><div class="cert-title">Learn Python Specialization</div><div class="cert-issuer">Scrimba</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="sec-label">Education</div>
+    <h2 class="sec-title" style="margin-bottom:2rem">Academic Background</h2>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div style="flex:1">
+        <div class="edu-degree">Bachelor of Science in Computer Science</div>
+        <div class="edu-uni">National University of Computer and Emerging Sciences (FAST-NUCES)</div>
+        <div class="edu-meta">Chiniot-Faisalabad Campus &nbsp;·&nbsp; August 2024 – June 2028</div>
+        <div class="edu-cgpa">✅ CGPA: 2.86 / 4.00</div>
+        <div class="courses-wrap">
+          <span class="course">Machine Learning</span>
+          <span class="course">Probability &amp; Statistics</span>
+          <span class="course">Databases</span>
+          <span class="course">Object-Oriented Programming</span>
+          <span class="course">Operating Systems</span>
+          <span class="course">Software Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-label">Contact</div>
+    <h2 class="sec-title">Let's connect</h2>
+    <p class="sec-desc" style="margin-bottom:2.5rem">Open to internships, collaborations, and entry-level AI engineering roles.</p>
+    <div class="contact-wrap">
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-link">muhammadshoaibaltaf36@gmail.com</div>
+            <div class="contact-meta">Primary email — preferred for opportunities</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-link">+92 329 990 2085</div>
+            <div class="contact-meta">WhatsApp &amp; calls — Pakistan time (PKT)</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-link">Lahore, Pakistan</div>
+            <div class="contact-meta">Open to remote &amp; on-site roles</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📊</div>
+          <div>
+            <div class="contact-link">kaggle.com/muhammadshoaib</div>
+            <div class="contact-meta">Public notebooks &amp; ML projects</div>
+          </div>
+        </div>
+      </div>
+      <div class="availability">
+        <div style="display:flex;align-items:center;margin-bottom:.75rem">
+          <span class="avail-dot"></span>
+          <span style="font-size:.8rem;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.06em">Available</span>
+        </div>
+        <div class="avail-title">Actively seeking opportunities</div>
+        <div class="avail-text">I am open to internships, part-time roles, and entry-level AI engineering positions at leading technology companies. I bring strong deep learning fundamentals, a growing project portfolio, and the drive to contribute to impactful AI systems.</div>
+        <div class="avail-roles">
+          <span class="role-chip">AI / ML Internship</span>
+          <span class="role-chip">Computer Vision</span>
+          <span class="role-chip">NLP Engineer</span>
+          <span class="role-chip">Data Science</span>
+          <span class="role-chip">Research Intern</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Built by Muhammad Shoaib Altaf &nbsp;·&nbsp; AI Engineer &nbsp;·&nbsp; FAST-NUCES 2024–2028</div>
+  <div style="margin-top:.4rem;color:var(--subtle)">muhammadshoaibaltaf36@gmail.com</div>
+</footer>
+
+</body>
+</html>
